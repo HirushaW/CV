@@ -2,34 +2,30 @@ import { BuildGroup } from '../build/Build';
 import SectionHead from '../components/SectionHead';
 import { skills } from '../content';
 
-/** Skills, one box per category, following the headings used in the CV. */
+/** Skills, one row per category, following the headings used in the CV. */
 export default function Skills() {
   return (
-    <BuildGroup as="section" id="skills" className="section">
+    <BuildGroup as="section" id="skills" className="section skills">
       <div className="wrap">
         <SectionHead
           id="skills"
-          kicker="Technical skills"
           title="Skills & Techniques"
           sub="From force fields to chromatography: computational, laboratory and pharmaceutical practice."
         />
 
-        <div className="skill-grid">
+        <div className="skill-table">
           {skills.map((group) => (
-            <article className="card skill-box" key={group.category} data-b>
-              <header className="skill-box-head">
-                <h3>{group.category}</h3>
-                <span>{String(group.skills.length).padStart(2, '0')}</span>
-              </header>
-              <ul className="skill-list">
+            <section className="skill-row" key={group.category} data-b>
+              <h3>{group.category}</h3>
+              <ul>
                 {group.skills.map((skill) => (
                   <li key={skill.title}>
                     <p className="skill-name">{skill.title}</p>
-                    {skill.items && <p className="skill-items">{skill.items.join(' · ')}</p>}
+                    {skill.items && <p className="skill-items">{skill.items.join(', ')}</p>}
                   </li>
                 ))}
               </ul>
-            </article>
+            </section>
           ))}
         </div>
       </div>

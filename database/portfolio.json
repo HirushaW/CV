@@ -53,7 +53,8 @@
         "years": "2021 – 2026",
         "lines": [
           "BSc Honours in Chemistry",
-          "Chemistry GPA 3.73 / 4.00 (at the end of the third year)"
+          "Chemistry GPA 3.73 / 4.00 (at the end of the third year)",
+          "Also studied Molecular Biology (second-year major) and Statistics (first year)"
         ]
       },
       {
@@ -835,6 +836,40 @@
           "details": "At a Ceylon University Chemical Society (CHEMSOC) event."
         }
       ]
+    },
+    "curzor": {
+      "context": "Curzor",
+      "items": [
+        {
+          "src": "./photos/curzor-camera.png",
+          "thumb": "./photos/curzor-camera-t.jpg",
+          "alt": "Curzor camera view with a tracked hand, a yellow dot on the index fingertip and a dashed box around the active area",
+          "details": "The camera view: the yellow dot is the fingertip that steers the cursor, and the dashed box is the area that maps to the whole screen. Shown with a simulated hand instead of a webcam picture."
+        },
+        {
+          "src": "./photos/curzor-gestures.png",
+          "thumb": "./photos/curzor-gestures-t.jpg",
+          "alt": "Six hand gestures and what each one does: move, left click, right click, scroll, clutch and pause",
+          "details": "The six basic gestures, drawn from the 21 hand points that the app tracks."
+        },
+        {
+          "src": "./photos/curzor-menu.png",
+          "thumb": "./photos/curzor-menu-t.jpg",
+          "alt": "Curzor menu in the Windows tray",
+          "details": "The menu next to the Windows clock: camera view, keyboard, modes, custom gestures and settings."
+        }
+      ]
+    },
+    "clipper": {
+      "context": "Clipper",
+      "items": [
+        {
+          "src": "./photos/clipper-video-page.png",
+          "thumb": "./photos/clipper-video-page-t.jpg",
+          "alt": "Clipper website showing the Moment Map with eight numbered clips and the list of clips below it",
+          "details": "The page for one video: the Moment Map shows where chat, replays and sound peaked, and the numbered markers are the clips Clipper picked. Shown with sample data."
+        }
+      ]
     }
   },
   "backgrounds": {
@@ -859,6 +894,11 @@
       "symbol": "Re"
     },
     {
+      "id": "apps",
+      "label": "Automation",
+      "symbol": "Au"
+    },
+    {
       "id": "skills",
       "label": "Skills",
       "symbol": "Sk"
@@ -878,5 +918,138 @@
       "label": "Contact",
       "symbol": "Co"
     }
-  ]
+  ],
+  "apps": {
+    "title": "Automation & Apps",
+    "intro": "Software I build outside the laboratory. Each one has a small demo you can try here.",
+    "items": [
+      {
+        "key": "curzor",
+        "title": "Curzor",
+        "line": "Control a Windows PC with your hand",
+        "when": "Dec 2026",
+        "summary": "A desktop app that turns an ordinary webcam into a mouse. It tracks 21 points on the hand, recognises the gesture, and moves, clicks, scrolls or types.",
+        "points": [
+          "Works offline. The camera picture is processed on the PC and is never sent anywhere.",
+          "On-screen keyboard with word suggestions, and a mode for giving presentations.",
+          "You can teach it your own hand poses and shapes, and choose what each one does.",
+          "One installer for Windows 10 and 11, tested and built automatically after every change."
+        ],
+        "tags": [
+          "Python",
+          "MediaPipe",
+          "OpenCV",
+          "PySide6"
+        ],
+        "meta": "Version 3.0.0 · MIT License · Windows 10 and 11",
+        "links": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/HirushaW/Curzor"
+          }
+        ]
+      },
+      {
+        "key": "clipper",
+        "title": "Clipper",
+        "line": "Long videos in, captioned short clips out",
+        "when": "Dec 2026",
+        "summary": "Paste a link to a long video or stream. Clipper finds the strongest moments, cuts them to a vertical frame, adds captions word by word and saves the clips to Google Drive.",
+        "points": [
+          "Scores each moment from the most replayed graph, the chat replay, the captions and the sound.",
+          "Keeps the whole picture visible, with the streamer's camera on top and captions below.",
+          "A website, usable on a phone, to follow progress, review clips and re-cut them.",
+          "The website queues the work and a laptop does the cutting, so it runs on free services."
+        ],
+        "tags": [
+          "Python",
+          "React",
+          "Supabase",
+          "Google Drive API"
+        ],
+        "meta": "Version 2.0.0 · MIT License · Web and Windows",
+        "links": [
+          {
+            "label": "GitHub",
+            "href": "https://github.com/HirushaW/Clipper"
+          }
+        ]
+      },
+      {
+        "key": "pipelines",
+        "title": "Video pipelines",
+        "line": "Two publishing pipelines that run in the cloud",
+        "when": "Dec 2026",
+        "summary": "Two automated pipelines for short videos on YouTube, Facebook and Instagram. Each is a closed loop: the results of past videos decide what happens next.",
+        "points": [],
+        "tags": [
+          "Python",
+          "GitHub Actions",
+          "YouTube, Facebook and Instagram APIs"
+        ],
+        "meta": "Private repositories · Runs without a laptop",
+        "links": []
+      }
+    ],
+    "lanes": [
+      {
+        "name": "Short clips",
+        "steps": [
+          {
+            "name": "Collect",
+            "text": "New clips are picked up from a Google Drive folder."
+          },
+          {
+            "name": "Check",
+            "text": "Clips on the block list are set aside and never posted."
+          },
+          {
+            "name": "Queue",
+            "text": "The best-looking clip moves to the front."
+          },
+          {
+            "name": "Post",
+            "text": "The next clip is published when its time slot is due."
+          },
+          {
+            "name": "Reply",
+            "text": "Friendly comments get an answer. Sensitive ones are left for me."
+          },
+          {
+            "name": "Learn",
+            "text": "Results are read every six hours, and posting times and titles are adjusted."
+          }
+        ]
+      },
+      {
+        "name": "AI Shorts",
+        "steps": [
+          {
+            "name": "Plan",
+            "text": "A daily AI task reads the latest results and picks the next topics."
+          },
+          {
+            "name": "Write",
+            "text": "It writes each script and records the sources for its facts."
+          },
+          {
+            "name": "Check",
+            "text": "A script with a missing source or a repeated topic is rejected."
+          },
+          {
+            "name": "Render",
+            "text": "Scenes, voice and captions are turned into a finished video."
+          },
+          {
+            "name": "Post",
+            "text": "Finished videos are published at set times during the day."
+          },
+          {
+            "name": "Measure",
+            "text": "Views, likes and comments are collected and feed the next plan."
+          }
+        ]
+      }
+    ]
+  }
 }

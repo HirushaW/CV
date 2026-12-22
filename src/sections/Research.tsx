@@ -5,6 +5,7 @@ import Molecule, {
   elementColor,
   type StructureInfo,
 } from '../components/Molecule';
+import Fold from '../components/Fold';
 import Gallery from '../components/Gallery';
 import SectionHead from '../components/SectionHead';
 import CardBackground from '../components/CardBackground';
@@ -29,7 +30,6 @@ export default function Research() {
       <div className="wrap">
         <SectionHead
           id="research"
-          kicker="Computational chemistry"
           title="Research"
           sub="Scientific software built at the Department of Chemistry, University of Peradeniya, for designing nanoscale drug carriers by simulation."
         />
@@ -37,79 +37,71 @@ export default function Research() {
         {/* ------------------------------------------------ Universal Dendrimer Builder */}
         <article className="card flag has-bg">
           <CardBackground name="udb" />
-          <p className="tag tag-live" data-b>
-            <i aria-hidden="true" />
-            {udb.tag}
-          </p>
-          <h3 data-b>{udb.title}</h3>
-          <p className="flag-desc" data-b>
-            {udb.description}
-          </p>
-          <p className="supervisor" data-b>
-            {udb.supervisor}
-            <br />
-            {udb.release}
-          </p>
-
-          <ul className="counters">
-            {udb.counters.map((c) => (
-              <li key={c.label} data-b>
-                <b>
-                  <CountUp value={c.value} prefix={c.prefix} />
-                </b>
-                <span>{c.label}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="flag-body">
-            <div className="stages">
-              <p className="micro" data-b>
-                Seven-stage placement engine <span className="micro-hint">· select a stage</span>
+          <div className="flag-top">
+            <div className="flag-intro">
+              <p className="tag tag-live" data-b>
+                <i aria-hidden="true" />
+                {udb.tag}
               </p>
-              <div className="stage-tabs" role="tablist" aria-label="Placement stages">
-                {udb.stages.map((s, i) => (
-                  <button
-                    key={s.name}
-                    type="button"
-                    role="tab"
-                    id={`stage-tab-${i}`}
-                    aria-selected={i === stage}
-                    aria-controls="stage-panel"
-                    className={i === stage ? 'on' : ''}
-                    onClick={() => setStage(i)}
-                    data-b
-                  >
-                    <span className="stage-n">S{i + 1}</span>
-                    {s.name}
-                  </button>
-                ))}
-              </div>
-              <div
-                className="stage-panel"
-                role="tabpanel"
-                id="stage-panel"
-                aria-labelledby={`stage-tab-${stage}`}
-                data-b
-              >
-                <p className="micro">
-                  Stage 0{stage + 1} · {active.name}
-                </p>
-                <p key={stage} className="stage-text">
-                  {active.text}
-                </p>
-              </div>
-
-              <p className="micro block-label" data-b>
-                Contributions
+              <h3 data-b>{udb.title}</h3>
+              <p className="flag-desc" data-b>
+                {udb.description}
               </p>
-              <ul className="points">
-                {udb.highlights.map((h) => (
-                  <li key={h} data-b>
-                    {h}
+              <p className="supervisor" data-b>
+                {udb.supervisor}
+                <br />
+                {udb.release}
+              </p>
+
+              <ul className="counters">
+                {udb.counters.map((c) => (
+                  <li key={c.label} data-b>
+                    <b>
+                      <CountUp value={c.value} prefix={c.prefix} />
+                    </b>
+                    <span>{c.label}</span>
                   </li>
                 ))}
               </ul>
+
+              <div className="stages">
+                <p className="micro" data-b>
+                  Seven-stage placement engine <span className="micro-hint">· select a stage</span>
+                </p>
+                <div className="stage-tabs" role="tablist" aria-label="Placement stages">
+                  {udb.stages.map((s, i) => (
+                    <button
+                      key={s.name}
+                      type="button"
+                      role="tab"
+                      id={`stage-tab-${i}`}
+                      aria-selected={i === stage}
+                      aria-controls="stage-panel"
+                      className={i === stage ? 'on' : ''}
+                      onClick={() => setStage(i)}
+                      data-b
+                    >
+                      <span className="stage-n">S{i + 1}</span>
+                      {s.name}
+                    </button>
+                  ))}
+                </div>
+                <div
+                  className="stage-panel"
+                  role="tabpanel"
+                  id="stage-panel"
+                  aria-labelledby={`stage-tab-${stage}`}
+                  data-b
+                >
+                  <p className="micro">
+                    Stage 0{stage + 1} · {active.name}
+                  </p>
+                  <p key={stage} className="stage-text">
+                    {active.text}
+                  </p>
+                </div>
+
+              </div>
             </div>
 
             <div className="viewer" data-b>
@@ -181,6 +173,22 @@ export default function Research() {
               </ul>
               <p className="viewer-note">{udb.viewer.caption}</p>
             </div>
+          </div>
+
+          <div className="flag-body">
+            <div className="contrib">
+              <p className="micro" data-b>
+                Contributions
+              </p>
+              <ul className="points">
+                {udb.highlights.map((h) => (
+                  <li key={h} data-b>
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
           </div>
 
           <div className="caps">
@@ -257,9 +265,6 @@ export default function Research() {
 
         {/* ------------------------------------------------------ Scientific software */}
         <header className="sub-head">
-          <p className="micro" data-b>
-            Projects
-          </p>
           <h3 className="sub-title" data-b>
             Scientific Software
           </h3>
@@ -280,13 +285,13 @@ export default function Research() {
               <p className="soft-summary" data-b>
                 {s.summary}
               </p>
-              <ul className="points small two">
-                {s.details.map((d) => (
-                  <li key={d} data-b>
-                    {d}
-                  </li>
-                ))}
-              </ul>
+              <Fold what="details">
+                <ul className="points small two">
+                  {s.details.map((d) => (
+                    <li key={d}>{d}</li>
+                  ))}
+                </ul>
+              </Fold>
               <p className="supervisor" data-b>
                 {s.meta}
               </p>
@@ -307,9 +312,6 @@ export default function Research() {
 
         {/* ---------------------------------------------------------- Instrumentation */}
         <header className="sub-head">
-          <p className="micro" data-b>
-            Projects
-          </p>
           <h3 className="sub-title" data-b>
             Instrumentation
           </h3>

@@ -5,6 +5,7 @@ import Background from './components/Background';
 import Lightbox from './components/Lightbox';
 import Nav from './components/Nav';
 import About from './sections/About';
+import Apps from './sections/Apps';
 import Contact from './sections/Contact';
 import { Experience, Leadership } from './sections/Experience';
 import Hero from './sections/Hero';
@@ -27,6 +28,7 @@ export default function App() {
         <Hero />
         <About />
         <Research />
+        <Apps />
         <Skills />
         <Experience />
         <Leadership />
