@@ -24,7 +24,7 @@ const link = (value, where) => {
   if (typeof value !== 'string' || !/^(https:\/\/|mailto:)/.test(value)) fail(`${where}: "${value}" is not an https or mailto link`);
 };
 
-const tables = ['person', 'hero', 'about', 'udb', 'polybuilder', 'softwareIntro', 'software', 'colorimeter', 'skills', 'experience', 'leadership', 'membership', 'referees', 'quote', 'photos', 'backgrounds', 'sections'];
+const tables = ['person', 'hero', 'about', 'udb', 'polybuilder', 'softwareIntro', 'software', 'colorimeter', 'apps', 'skills', 'experience', 'leadership', 'membership', 'referees', 'quote', 'photos', 'backgrounds', 'sections'];
 for (const name of tables) if (!(name in db)) fail(`table "${name}" is missing`);
 
 if (problems.length === 0) {
@@ -72,6 +72,18 @@ if (problems.length === 0) {
     for (const g of db.udb.viewer.generations) file(`./structures/${family.key}_g${g}.json`, `udb.viewer ${family.label} G${g}`);
   }
 
+  // automation and apps
+  for (const key of ['title', 'intro']) text(db.apps[key], `apps.${key}`);
+  db.apps.items.forEach((a) => {
+    for (const field of ['title', 'line', 'when', 'summary', 'meta']) text(a[field], `apps "${a.key}".${field}`);
+    if (!['curzor', 'clipper', 'pipelines'].includes(a.key)) fail(`apps "${a.key}": no demo has this key`);
+    a.links.forEach((l) => link(l.href, `apps "${a.key}".links`));
+  });
+  db.apps.lanes.forEach((lane) => {
+    if (lane.steps.length !== 6) fail(`apps lane "${lane.name}" should have 6 steps, found ${lane.steps.length}`);
+    lane.steps.forEach((s) => ['name', 'text'].forEach((f) => text(s[f], `apps lane "${lane.name}".${f}`)));
+  });
+
   // lists that must not be empty
   db.skills.forEach((group) => {
     text(group.category, 'skills.category');
@@ -83,7 +95,7 @@ if (problems.length === 0) {
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(r.email)) fail(`referees "${r.name}": "${r.email}" is not an email address`);
   });
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(db.person.email)) fail(`person.email "${db.person.email}" is not an email address`);
-  if (db.sections.length !== 6) fail('sections should list the six sections of the page');
+  if (db.sections.length !== 7) fail('sections should list the seven sections of the page');
 }
 
 if (problems.length) {

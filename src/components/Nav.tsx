@@ -1,9 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BuildGroup } from '../build/Build';
 import { person, sections } from '../content';
 
 export default function Nav() {
   const [active, setActive] = useState('');
+  const list = useRef<HTMLUListElement>(null);
+
+  // On a phone the links do not all fit: keep the current one in view.
+  useEffect(() => {
+    const ul = list.current;
+    const on = ul?.querySelector<HTMLElement>('.on');
+    if (!ul) return;
+    const left = on ? on.offsetLeft - (ul.clientWidth - on.offsetWidth) / 2 : 0;
+    ul.scrollTo({ left, behavior: 'smooth' });
+  }, [active]);
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -29,7 +39,7 @@ export default function Nav() {
         <a className="nav-logo" href="#top" aria-label={`${person.full}, back to top`}>
           {person.initials}
         </a>
-        <ul>
+        <ul ref={list}>
           {sections.map((s) => (
             <li key={s.id}>
               <a

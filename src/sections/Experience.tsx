@@ -1,6 +1,7 @@
 import { BuildGroup } from '../build/Build';
 import SectionHead from '../components/SectionHead';
 import CardBackground from '../components/CardBackground';
+import Fold from '../components/Fold';
 import Gallery from '../components/Gallery';
 import { experience, leadership, membership, photos, referees } from '../content';
 
@@ -10,7 +11,6 @@ export function Experience() {
       <div className="wrap">
         <SectionHead
           id="experience"
-          kicker="Professional and industrial experience"
           title="Pharmaceutical Industry Training"
           sub="Manufacturing, quality control and formulation development, in Sri Lanka and China."
         />
@@ -30,13 +30,13 @@ export function Experience() {
                   </h3>
                   <p className="exp-place">{e.place}</p>
                 </header>
-                <ul className="exp-points">
-                  {e.points.map((p) => (
-                    <li key={p} data-b>
-                      {p}
-                    </li>
-                  ))}
-                </ul>
+                <Fold what="details">
+                  <ul className="exp-points">
+                    {e.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                </Fold>
                 <ul className="chips chips-red" data-b>
                   {e.tags.map((t) => (
                     <li key={t}>{t}</li>
@@ -58,7 +58,6 @@ export function Leadership() {
       <div className="wrap">
         <SectionHead
           id="leadership"
-          kicker="Service"
           title="Leadership & Professional Service"
         />
 

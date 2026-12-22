@@ -1,4 +1,5 @@
 import { BuildGroup, useBuild } from '../build/Build';
+import { SectionTile } from '../components/SectionHead';
 import { person, quote } from '../content';
 
 export default function Contact() {
@@ -20,14 +21,7 @@ export default function Contact() {
     <>
       <BuildGroup as="section" id="contact" className="section contact">
         <div className="wrap">
-          <div className="tile" data-b aria-hidden="true">
-            <span className="tile-n">06</span>
-            <span className="tile-s">Co</span>
-            <span className="tile-name">Contact</span>
-          </div>
-          <p className="micro" data-b>
-            Get in touch
-          </p>
+          <SectionTile id="contact" />
           <h2 className="sr-only">Contact</h2>
           <figure className="quote" data-b>
             <blockquote>&ldquo;{quote.text}&rdquo;</blockquote>
